@@ -5,12 +5,14 @@ El presente proyecto desarrolla la implementación de un sistema de monitoreo de
 **Primera capa: Periférico (Esclavo I2C)**  
 El periférico tiene como función principal la captura periódica de la temperatura ambiente mediante un sensor analógico **LM35**, conectado a un pin de entrada analógica del microcontrolador. El sensor **LM35** fue seleccionado debido a su alta precisión, facilidad de calibración, salida lineal proporcional a la temperatura en grados Celsius (**10 mV/°C**), y la ausencia de necesidad de compensación de offset, características que facilitan la conversión directa del voltaje a valores de temperatura, reduciendo errores de medición y simplificando el procesamiento.  
 Cada segundo, el periférico adquiere la medición de voltaje, realiza la conversión a grados Celsius utilizando una simple relación de escala directa, y mantiene el dato disponible para transmitirlo al maestro a través del bus I2C. La comunicación I2C se establece utilizando una dirección única asignada al esclavo, garantizando la correcta identificación y sincronización en el bus.
+
 ![image](https://github.com/user-attachments/assets/01e907b6-8026-45f2-9e54-75749fd19717)
 
 
 **Segunda capa: Controlador (Maestro I2C y Cliente IoT)**  
 El controlador actúa como maestro del bus I2C, solicitando periódicamente la lectura de temperatura al periférico. Una vez recibida la medición, realiza un análisis lógico para determinar si la temperatura supera un umbral crítico predefinido de **30°C**. Si el valor supera dicho umbral, el sistema activa un actuador visual (LED) conectado a una salida digital del controlador, funcionando como alerta local inmediata ante condiciones térmicas anómalas.  
 Paralelamente, el controlador establece una conexión WiFi para transmitir los datos de temperatura a la plataforma en la nube ThingSpeak, utilizando el protocolo HTTP y la API pública de la plataforma, lo que habilita la supervisión remota del sistema en tiempo real y el análisis histórico de tendencias.
+
 ![image](https://github.com/user-attachments/assets/1155ea14-d4b4-4aa7-a509-3a1e35ae706d)
 
 
