@@ -1,5 +1,3 @@
-# Validación y Pruebas del Sistema
-
 La validación del sistema de monitoreo de temperatura se llevó a cabo en dos fases diferenciadas: una fase de simulación funcional utilizando el microcontrolador ESP32, y una fase de integración con hardware real, durante la cual se identificaron limitaciones técnicas que impidieron la adquisición física de datos a través del sensor LM35 y la activación efectiva del actuador LED. A pesar de estos contratiempos, la arquitectura lógica y la funcionalidad programática del sistema fueron completamente validadas mediante pruebas de simulación controlada.
 
 ## 1. Validación mediante Simulación
