@@ -1,5 +1,3 @@
-# Montaje del Circuito
-
 Esta sección documenta la arquitectura física y las conexiones eléctricas del sistema de monitoreo de temperatura implementado con una estructura de dos capas. El montaje integra un sensor LM35 conectado al Arduino Uno (esclavo I2C) y un ESP32 (maestro I2C) encargado del control lógico, visualización local mediante un LED y transmisión remota de datos a la nube a través de WiFi.
 
 ## Componentes Utilizados
