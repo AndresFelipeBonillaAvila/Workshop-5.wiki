@@ -45,21 +45,12 @@ Durante el intento de validación con hardware real se detectaron las siguientes
 
 ## 5. Conclusiones del análisis
 
-El desarrollo de este sistema de monitoreo de temperatura bajo una arquitectura de controlador de dos capas ha permitido consolidar una comprensión profunda sobre la interacción entre dispositivos embebidos, protocolos de comunicación serial (I2C) y plataformas de visualización de datos en la nube. A pesar de las limitaciones en el funcionamiento de algunos componentes físicos, la implementación lógica y la validación mediante simulación ofrecieron evidencia suficiente de la solidez técnica del diseño.
+El sistema mostró un comportamiento estable y predecible bajo condiciones simuladas, permitiendo verificar la integridad funcional del flujo lógico sin necesidad de un entorno físico completamente operativo.
 
-Arquitectura distribuida efectiva:
-El enfoque de dos capas —separando adquisición (Arduino Uno) de procesamiento y comunicación (ESP32)— permitió un diseño modular, escalable y mantenible, donde cada dispositivo cumplía roles claramente definidos.
+La estructura de publicación hacia ThingSpeak funcionó conforme a las especificaciones técnicas: los datos fueron enviados cada 15 segundos usando el protocolo HTTP, y se recibió confirmación mediante códigos 200 OK.
 
-Validez del flujo lógico del sistema:
-El sistema implementó correctamente la lógica de adquisición, evaluación condicional, control de actuador y publicación de datos. A pesar de la falta de lectura real del LM35, el uso de simulación permitió comprobar que el flujo funcional se ejecuta con coherencia, estabilidad y bajo latencia.
+La visualización en la nube reflejó correctamente la frecuencia y estabilidad de los datos, sin evidenciar pérdida de paquetes, lo que confirma la fiabilidad de la integración con servicios IoT en tiempo real.
 
-Integración con servicios IoT:
-La conexión del ESP32 con la plataforma ThingSpeak y la correcta visualización de datos en tiempo real demostraron la viabilidad del sistema para ser utilizado como nodo final de monitoreo en aplicaciones remotas.
+La evaluación condicional programada (temperatura > 30) ejecutó correctamente la lógica de control local, aunque el LED no reaccionó físicamente, lo que valida la programación pero evidencia limitaciones del entorno físico.
 
-Identificación de vulnerabilidades prácticas:
-El proceso reveló la fragilidad del hardware ante errores de conexión, fallos de componentes o incompatibilidades eléctricas, lo que subraya la importancia de realizar validaciones por etapas y documentar exhaustivamente las conexiones.
-
-Importancia de la depuración y simulación:
-Las herramientas de impresión serial y simulación de entradas fueron clave para el diagnóstico del sistema, permitiendo verificar la lógica sin requerir un entorno completamente funcional desde el inicio.
-
-
+El sistema, a pesar de la falla de componentes clave como el LM35 y el canal I2C, demostró ser modular, reutilizable y fácilmente depurable gracias al uso de simulación y monitor serial.
