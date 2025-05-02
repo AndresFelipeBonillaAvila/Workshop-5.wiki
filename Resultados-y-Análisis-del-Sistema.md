@@ -1,5 +1,3 @@
-# Resultados y Análisis del Sistema
-
 Esta sección presenta el análisis técnico de los resultados obtenidos durante la ejecución del sistema de monitoreo de temperatura, haciendo énfasis en el comportamiento del subsistema maestro basado en ESP32 en un entorno de simulación. Debido a la imposibilidad de operar correctamente con el hardware real (sensor LM35 y LED), se empleó una estrategia de validación basada en datos sintéticos controlados, permitiendo verificar de forma estructurada la lógica embebida del sistema.
 
 ## 1. Datos generados por simulación
